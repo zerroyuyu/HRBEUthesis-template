@@ -1,0 +1,91 @@
+% -*-coding: utf-8 -*-
+\defaultfont
+
+\BiChapter{方法与模型}{Methodology and Model}
+\label{chap:method}
+
+\BiSection{章节引言}{Introduction}
+
+这里写本章引言。
+
+\BiSection{问题描述}{Problem Statement}
+
+这里给出问题描述。
+
+\BiSection{模型构建}{Model Formulation}
+
+这里给出模型构建过程。
+
+\BiSection{求解方法}{Solution Approach}
+
+这里给出求解方法。
+
+%------------------------------------------------------------------------------
+\BiSection{算法示例}{Algorithm Example}
+\label{sec:algo}
+
+模板使用 \texttt{algorithm2e} 宏包排版算法伪代码，
+算法~\ref{algo:example} 给出了一个示例框架。
+
+\begin{algorithm}[H]
+  \caption{示例算法}
+  \label{algo:example}
+  \KwIn{输入数据 $\mathbf{X}$，迭代次数 $T$，学习率 $\eta$}
+  \KwOut{输出结果 $\mathbf{w}$}
+
+  初始化参数 $\mathbf{w} \leftarrow \mathbf{0}$\;
+  \For{$t = 1$ \KwTo $T$}{
+    计算梯度 $\mathbf{g} \leftarrow \nabla_{\mathbf{w}}\mathcal{L}(\mathbf{w};\mathbf{X})$\;
+    \If{$\|\mathbf{g}\| < \epsilon$}{
+      \textbf{break}\;
+    }
+    更新参数 $\mathbf{w} \leftarrow \mathbf{w} - \eta\,\mathbf{g}$\;
+  }
+  \Return $\mathbf{w}$\;
+\end{algorithm}
+
+%------------------------------------------------------------------------------
+\BiSection{长表格示例}{Long Table Example}
+\label{sec:longtable}
+
+跨页表格使用 \texttt{longtable} 环境，
+表~\ref{tab:longtable_example} 给出了一个示例。
+
+{\song\fontsize{10.5pt}{18pt}\selectfont
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{\extracolsep{\fill}}
+  >{\centering\arraybackslash}m{0.08\textwidth}
+  >{\centering\arraybackslash}m{0.25\textwidth}
+  >{\centering\arraybackslash}m{0.25\textwidth}
+  >{\centering\arraybackslash}m{0.28\textwidth}}
+
+  \caption{跨页长表格示例}\label{tab:longtable_example}\\
+  \toprule
+  序号 & 参数一 & 参数二 & 说明 \\
+  \midrule
+  \endfirsthead
+
+  \multicolumn{4}{r}{\small（续表）}\\
+  \toprule
+  序号 & 参数一 & 参数二 & 说明 \\
+  \midrule
+  \endhead
+
+  \bottomrule
+  \endlastfoot
+
+  1 & 数据 & 数据 & 说明文字 \\
+  2 & 数据 & 数据 & 说明文字 \\
+  3 & 数据 & 数据 & 说明文字 \\
+  4 & 数据 & 数据 & 说明文字 \\
+  5 & 数据 & 数据 & 说明文字 \\
+  6 & 数据 & 数据 & 说明文字 \\
+  \bottomrule
+\end{longtable}
+}
+
+%------------------------------------------------------------------------------
+\BiSection{本章小结}{Summary of this Chapter}
+
+本章介绍了问题描述、模型构建与求解方法，并给出了算法伪代码与跨页长表格的排版示例。

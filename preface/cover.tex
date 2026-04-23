@@ -1,0 +1,114 @@
+% -*-coding: utf-8 -*-
+% File: preface/cover.tex
+%
+% 封面、中英文摘要、关键词与主要符号表。
+% 默认用学校 Word 模板导出的 fengmian.pdf 作为前 4 页封面：
+%   第 1 页：中文封面
+%   第 2 页：中文扉页
+%   第 3 页：英文扉页
+%   第 4 页：原创性声明 + 授权使用声明
+% 请把 fengmian.pdf 替换为你填好作者/导师/题目的版本。
+
+%% ===== 论文题目（摘要/页眉/授权书等 LaTeX 部分使用） =====
+
+\newcommand{\chinesethesistitle}{论文题目（中文）}
+\newcommand{\englishthesistitle}{\uppercase{Thesis Title in English}}
+
+\newcommand{\chinesethesistime}{2026~年~6~月}
+\newcommand{\englishthesistime}{June, 2026}
+
+%% ===== 中英文字段（仅在使用 \makecover 方式生成封面时用到） =====
+%% 默认封面来自 fengmian.pdf，下面这些字段仍保留以便切换回 \makecover 方式
+%% 以及页眉/授权书等处使用 \@ctitle 取标题。
+
+\ctitle{\chinesethesistitle}
+\cdegree{\cxueke\cxuewei}
+\csubject{学科名称}
+\caffil{学院名称}
+\cauthor{学生姓名}
+\csupervisor{导师姓名~~~~教授}
+% \cassosupervisor{副导师~~~~教授}
+% \ccosupervisor{联合培养导师~~~~教授}
+\cdate{\chinesethesistime}
+
+\etitle{\englishthesistitle}
+\edegree{\exuewei \ of \exueke}
+\esubject{Subject Name in English}
+\eaffil{College of XXX}
+\eauthor{Author Name in English}
+\esupervisor{Professor Supervisor Name}
+% \ecosupervisor{Professor Co-Supervisor}
+% \eassosupervisor{Professor Associate Supervisor}
+\edate{\englishthesistime}
+
+\natclassifiedindex{TP000}
+\internatclassifiedindex{000}
+\statesecrets{公开}
+
+%% ===== 中文摘要 =====
+\cabstract{%
+这里是中文摘要的第一段，对研究背景、问题和意义做简要说明。\par
+这里是中文摘要的第二段，说明本文采用的方法和主要工作内容。\par
+这里是中文摘要的第三段，给出主要结论与创新点。%
+}
+
+\ckeywords{关键词一；关键词二；关键词三；关键词四；关键词五}
+
+%% ===== 英文摘要 =====
+\eabstract{%
+The first paragraph of the English abstract introduces the research background and significance.\par
+The second paragraph describes the methodology and main work.\par
+The third paragraph summarizes the main conclusions and contributions.%
+}
+
+\ekeywords{keyword one; keyword two; keyword three; keyword four; keyword five}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ====== 生成封面：从 fengmian.pdf 的前 4 页插入 ======
+% 封面/扉页/声明页均不加页眉页脚。
+\includepdf[
+  pages={1-4},
+  width=\paperwidth,
+  height=\paperheight,
+  keepaspectratio,
+  pagecommand={\thispagestyle{empty}}
+]{fengmian.pdf}
+
+% ====== 备选方案：用 \makecover 由 LaTeX 生成封面 ======
+% 如果没有学校提供的 fengmian.pdf，可以注释掉上面的 \includepdf，
+% 改用下面的 \makecover 由模板生成一份简化封面：
+% \begingroup
+% \sloppy
+% \emergencystretch=10pt\relax
+% \hfuzz=10pt\relax
+% \vfuzz=10pt\relax
+% \makecover
+% \endgroup
+% \clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 中英文摘要（封面 PDF 结束后另起，页码从 I 开始计数）
+\makeatletter
+\newpage
+\thispagestyle{empty}
+\mbox{}
+\BiAppendixChapterTMP{摘~~~~~~~~要}{Abstract (in Chinese)}
+\setcounter{page}{1}
+\song \normalsize
+\defaultfont
+\@cabstract
+\vspace{1.6em}
+
+\noindent{\hei 关键词：} \@ckeywords
+
+\newpage
+\thispagestyle{fancy}
+\mbox{}
+\clearpage
+\defaultfont \BiAppendixChapterTMP{\textbf{ABSTRACT}}{Abstract (in English)}
+\@eabstract
+\vspace{1.6em}
+
+\noindent{\textbf{Key words:}}~\@ekeywords
+\wuhaobiao
+\makeatother

@@ -1,0 +1,41 @@
+# LaTeX 编译中间文件
+*.aux
+*.log
+*.bbl
+*.blg
+*.toc
+*.thm
+*.lof
+*.lot
+*.loa
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.out
+*.idx
+*.ilg
+*.ind
+*.glg
+*.glo
+*.gls
+*.acn
+*.acr
+*.alg
+
+# XeLaTeX 临时文件
+xelatex*.fls
+
+# 预览/测试编译产物
+preview*.pdf
+preview*.aux
+preview*.log
+preview*.toc
+preview*.thm
+
+# 编辑器缓存
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

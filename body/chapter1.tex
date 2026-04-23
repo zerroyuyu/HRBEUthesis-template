@@ -1,0 +1,182 @@
+% -*-coding: utf-8 -*-
+\defaultfont
+
+\BiChapter{绪论}{Introduction}
+\label{chap:intro}
+
+\BiSection{模板概述}{Template Overview}
+\label{sec:overview}
+
+本模板基于哈尔滨工程大学非官方 \LaTeX{} 学位论文模板（HRBEUthesis）制作，
+支持硕士、博士、学士三种学位类型，使用 XeLaTeX 引擎编译，
+字体与页面版式严格对照学校 Word 官方模板调整。
+模板采用内容与格式完全分离的设计：格式参数集中在
+\texttt{setup/} 目录下，作者只需编辑
+\texttt{body/}、\texttt{preface/}、\texttt{appendix/} 等目录中的
+\texttt{.tex} 源文件，无需关心排版细节。
+
+模板目录结构及各文件的用途见表~\ref{tab:dir}。
+
+\begin{table}[H]
+  \centering
+  \caption{模板目录结构说明}
+  \label{tab:dir}
+  \begin{HRBEUtabular}{
+    >{\centering\arraybackslash}m{0.26\textwidth}
+    >{\centering\arraybackslash}m{0.65\textwidth}}
+    \toprule
+    文件 / 目录 & 说明 \\
+    \midrule
+    \texttt{main.tex}              & 主入口文件，在此选择学位类型、引入各章节 \\
+    \texttt{preface/cover.tex}     & 封面信息、中英文摘要、关键词 \\
+    \texttt{fengmian.pdf}          & 学校 Word 模板导出的 4 页官方封面 PDF \\
+    \texttt{body/chapterN.tex}     & 正文各章节（第 1\textasciitilde5 章） \\
+    \texttt{body/conclusion.tex}   & 结论（无编号章节） \\
+    \texttt{appendix/}             & 发表论文列表、致谢 \\
+    \texttt{reference/reference.bib} & 参考文献数据库 \\
+    \texttt{setup/package.tex}     & 宏包加载与参数，一般无需修改 \\
+    \texttt{setup/Definition.tex}  & 字体定义与自定义命令，一般无需修改 \\
+    \texttt{setup/format.tex}      & 页眉页脚、标题间距、目录格式，一般无需修改 \\
+    \bottomrule
+  \end{HRBEUtabular}
+\end{table}
+
+\BiSection{封面与摘要配置}{Cover and Abstract Configuration}
+\label{sec:cover}
+
+\BiSubsection{封面替换}{Replacing the Cover PDF}
+
+封面使用学校提供的 Word 模板（\texttt{fengmian.docx}）填写后导出为 PDF，
+覆盖模板根目录中的 \texttt{fengmian.pdf} 即可。
+该 PDF 共 4 页，依次为：中文封面、中文扉页、英文扉页、原创性声明。
+
+\BiSubsection{摘要与关键词}{Abstract and Keywords}
+
+打开 \texttt{preface/cover.tex}，修改以下字段：
+
+\begin{hitlist}
+  \item \texttt{\textbackslash{}chinesethesistitle\{\}}：中文题目（同时用于摘要页眉）；
+  \item \texttt{\textbackslash{}cabstract\{\}}：中文摘要正文；
+  \item \texttt{\textbackslash{}ckeywords\{\}}：中文关键词，各词间以中文分号"；"分隔；
+  \item \texttt{\textbackslash{}eabstract\{\}}：英文摘要；
+  \item \texttt{\textbackslash{}ekeywords\{\}}：英文关键词，各词间以英文分号";"分隔。
+\end{hitlist}
+
+\BiSection{正文写作规范}{Body Writing Guidelines}
+\label{sec:writing}
+
+\BiSubsection{章节命令}{Chapter and Section Commands}
+
+模板提供中英双语标题命令，目录中文与英文同步生成：
+
+\begin{hitlist}
+  \item \texttt{\textbackslash{}BiChapter\{中文章名\}\{English Chapter Name\}}：章标题；
+  \item \texttt{\textbackslash{}BiSection\{中文节名\}\{English Section Name\}}：节标题；
+  \item \texttt{\textbackslash{}BiSubsection\{中文\}\{English\}}：小节标题；
+  \item \texttt{\textbackslash{}BiAppendixChapter\{中文\}\{English\}}：无编号章标题，
+        用于结论、致谢等。
+\end{hitlist}
+
+\BiSubsection{公式}{Equations}
+
+行内公式使用 \texttt{\$...\$}，例如 $E = mc^2$。
+独立编号公式使用 \texttt{equation} 环境，正文中用
+\texttt{\textbackslash{}eqref} 引用，例如式~\eqref{eq:example1}：
+
+\begin{equation}
+  \nabla^2 \varphi = \frac{\partial^2 \varphi}{\partial x^2}
+                   + \frac{\partial^2 \varphi}{\partial y^2}
+                   + \frac{\partial^2 \varphi}{\partial z^2}
+  \label{eq:example1}
+\end{equation}
+
+\BiSubsection{插图}{Figures}
+
+图片建议存放在 \texttt{figures/} 目录，支持 PDF、PNG、JPG 格式。
+正文中用 \texttt{图\textasciitilde\textbackslash{}ref\{fig:xxx\}} 引用：
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/p2449112270}
+  \vspace{-8pt}
+  \caption{示例图题（图题位于图下方）}
+  \label{fig:example1}
+\end{figure}
+
+\BiSubsection{表格}{Tables}
+
+表格使用 \texttt{tabular*\{\textbackslash{}textwidth\}} 撑满版心，
+各列宽度用 \texttt{m\{0.XX\textbackslash{}textwidth\}} 指定比例，
+各列比例之和约等于 1。表题位于表格上方，正文用
+\texttt{表\textasciitilde\textbackslash{}ref\{tab:xxx\}} 引用。
+表~\ref{tab:writing_summary} 汇总了常用写作命令：
+
+\begin{table}[H]
+  \centering
+  \caption{常用写作命令汇总}
+  \label{tab:writing_summary}
+  \begin{HRBEUtabular}{
+    >{\centering\arraybackslash}m{0.30\textwidth}
+    >{\centering\arraybackslash}m{0.16\textwidth}
+    >{\centering\arraybackslash}m{0.44\textwidth}}
+    \toprule
+    命令 & 类型 & 说明 \\
+    \midrule
+    \texttt{\textbackslash{}citeup\{key\}}   & 引用 & 上标数字引用，如\citeup{example1} \\
+    \texttt{\textbackslash{}eqref\{label\}}  & 引用 & 公式引用，输出"(编号)" \\
+    \texttt{\textbackslash{}ref\{label\}}    & 引用 & 图表章节引用，输出编号 \\
+    \texttt{\textbackslash{}hspace\{2em\}}   & 间距 & 水平空白，常用于结论段落缩进 \\
+    \texttt{\textbackslash{}textbf\{\}}      & 字体 & 加粗 \\
+    \texttt{\textbackslash{}textit\{\}}      & 字体 & 斜体（英文） \\
+    \texttt{\textbackslash{}boldsymbol\{\}}  & 公式 & 公式中加粗（向量/矩阵） \\
+    \bottomrule
+  \end{HRBEUtabular}
+\end{table}
+
+\BiSubsection{参考文献}{References}
+
+参考文献数据库为 \texttt{reference/reference.bib}，
+每条文献含 \texttt{key}、\texttt{author}、\texttt{title} 等字段，
+可从 Google Scholar、知网等直接导出 BibTeX 格式后粘贴。
+正文中使用 \texttt{\textbackslash{}citeup\{key\}} 插入上标引用，
+例如\citeup{example1}。
+编译时须按 XeLaTeX → BibTeX → XeLaTeX → XeLaTeX 四步完整运行，
+才能正确生成参考文献列表。
+
+\BiSection{编译方法}{Compilation Method}
+\label{sec:compile}
+
+推荐使用 VSCode + LaTeX Workshop 扩展编译。
+在 \texttt{settings.json} 中配置 XeLaTeX 编译链后，
+保存 \texttt{.tex} 文件即可自动触发编译并在右侧预览 PDF。
+完整编译命令（命令行）如下：
+
+\begin{enumerate}
+  \item \texttt{xelatex -synctex=1 main.tex}
+  \item \texttt{bibtex main}
+  \item \texttt{xelatex -synctex=1 main.tex}
+  \item \texttt{xelatex -synctex=1 main.tex}
+\end{enumerate}
+
+若 PDF 文件被预览器锁定导致第一步失败，
+可加 \texttt{-jobname=preview} 参数将输出重定向到新文件名。
+
+\BiSection{本文章节安排}{Organization of this Thesis}
+\label{sec:outline}
+
+本文各章节内容安排如下：
+
+\begin{hitlist}
+  \item 第~1~章为绪论，介绍模板目录结构、封面配置、正文写作规范及编译方法；
+  \item 第~2~章介绍……；
+  \item 第~3~章介绍……；
+  \item 第~4~章介绍……；
+  \item 第~5~章介绍……；
+  \item 结论对全文工作进行总结。
+\end{hitlist}
+
+\BiSection{本章小结}{Summary of this Chapter}
+
+本章对 HRBEUthesis 模板的整体结构、封面替换、摘要填写、
+正文写作规范（章节命令、公式、图、表、参考文献）及编译流程进行了系统介绍，
+读者可据此快速上手完成学位论文写作。

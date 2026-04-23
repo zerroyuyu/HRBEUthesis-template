@@ -1,0 +1,536 @@
+% -*-coding: utf-8 -*-
+% File: setup/Definition.tex
+%
+% 修改自: PlutoThesis_UTF8_1.9.4.20100419.zip
+%         http://code.google.com/p/plutothesis/
+%
+% 修改记录: Yuliang <jyl198803@gmail.com> 2010-05-24
+%     设计哈工程本科毕业论文规范
+%
+% 注: 标注 TODO 的是未测试的内容，或者计划将来完成的内容；
+%
+%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 重定义字体命令:
+% Linux 下需要安装 sim 系列字体
+%   使用 Redhat 系列操作系统的同学可以参考我的文章：
+%     http://blog.chinaunix.net/u2/68417/showart_2219798.html
+%   使用 Debian 系列操作系统的同学也可以参考这篇文章，类似，不过我没有试过 TODO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifx\atempxetex\usewhat
+  % xelatex 可以直接调用系统字体
+  % XXX: 请只使用 "fc-list" 命令列出的字体，注释掉没有安装而且也不用的字体
+  %      只列出中文字体的命令: "fc-list :lang=zh-cn"
+  % 注：Mapping=tex-text 已废弃，现代 fontspec 使用 Ligatures=TeX
+  \defaultfontfeatures{Ligatures=TeX}
+
+  % 优先使用 Windows 字体文件路径（兼容 WSL/Windows），找不到时回退到系统字体/Noto。
+  \newif\ifHRBEUWinFontPathSet
+  \HRBEUWinFontPathSetfalse
+  \def\HRBEUWinFontPath{}
+  \IfFileExists{/mnt/c/Windows/Fonts/simsun.ttc}{%
+    \def\HRBEUWinFontPath{/mnt/c/Windows/Fonts/}%
+    \HRBEUWinFontPathSettrue
+  }{}
+  \ifHRBEUWinFontPathSet\else
+    \IfFileExists{C:/Windows/Fonts/simsun.ttc}{%
+      \def\HRBEUWinFontPath{C:/Windows/Fonts/}%
+      \HRBEUWinFontPathSettrue
+    }{}
+  \fi
+
+  \ifHRBEUWinFontPathSet
+    % 英文与数字：Times New Roman（与 Word 模板一致）
+    \setmainfont[
+      Path=\HRBEUWinFontPath,
+      BoldFont=timesbd.ttf,
+      ItalicFont=timesi.ttf,
+      BoldItalicFont=timesbi.ttf
+    ]{times.ttf}
+    \setsansfont[
+      Path=\HRBEUWinFontPath,
+      BoldFont=timesbd.ttf,
+      ItalicFont=timesi.ttf,
+      BoldItalicFont=timesbi.ttf
+    ]{times.ttf}
+
+    % 中文：SimSun/SimHei（与 Word 模板一致）
+    \setCJKmainfont[
+      Path=\HRBEUWinFontPath,
+      BoldFont=simhei.ttf,
+      ItalicFont=simkai.ttf
+    ]{simsun.ttc}
+    \setCJKsansfont[
+      Path=\HRBEUWinFontPath,
+      BoldFont=simhei.ttf
+    ]{simhei.ttf}
+    \setCJKmonofont[
+      Path=\HRBEUWinFontPath
+    ]{simfang.ttf}
+    \setCJKfamilyfont{zhsong}[
+      Path=\HRBEUWinFontPath
+    ]{simsun.ttc}
+    \setCJKfamilyfont{zhhei}[
+      Path=\HRBEUWinFontPath
+    ]{simhei.ttf}
+    \setCJKfamilyfont{zhfs}[
+      Path=\HRBEUWinFontPath
+    ]{simfang.ttf}
+    \setCJKfamilyfont{zhkai}[
+      Path=\HRBEUWinFontPath
+    ]{simkai.ttf}
+    \setCJKfamilyfont{zhli}[
+      Path=\HRBEUWinFontPath
+    ]{simli.ttf}
+    \setCJKfamilyfont{zhyou}[
+      Path=\HRBEUWinFontPath
+    ]{simyou.ttf}
+    % 兼容部分宏包/命令将族名大写后的调用
+    \setCJKfamilyfont{ZHSONG}[
+      Path=\HRBEUWinFontPath
+    ]{simsun.ttc}
+    \setCJKfamilyfont{ZHHEI}[
+      Path=\HRBEUWinFontPath
+    ]{simhei.ttf}
+  \else
+    % 缺少 Windows 字体时，回退到 Noto CJK，避免回退到 Fandol。
+    \IfFontExistsTF{Times New Roman}{%
+      \setmainfont{Times New Roman}
+      \setsansfont{Times New Roman}
+    }{%
+      \setmainfont{Latin Modern Roman}
+      \setsansfont{Latin Modern Sans}
+    }
+    \setCJKmainfont[
+      BoldFont={Noto Serif CJK SC Bold},
+      ItalicFont={Noto Serif CJK SC}
+    ]{Noto Serif CJK SC}
+    \setCJKsansfont[
+      BoldFont={Noto Sans CJK SC Bold}
+    ]{Noto Sans CJK SC}
+    \IfFontExistsTF{Noto Sans Mono CJK SC}{%
+      \setCJKmonofont{Noto Sans Mono CJK SC}
+    }{%
+      \setCJKmonofont{Noto Sans CJK SC}
+    }
+    \setCJKfamilyfont{zhsong}{Noto Serif CJK SC}
+    \setCJKfamilyfont{zhhei}{Noto Sans CJK SC}
+    \setCJKfamilyfont{zhfs}{Noto Serif CJK SC}
+    \setCJKfamilyfont{zhkai}{Noto Serif CJK SC}
+    \setCJKfamilyfont{zhli}{Noto Sans CJK SC}
+    \setCJKfamilyfont{zhyou}{Noto Sans CJK SC}
+    % 兼容部分宏包/命令将族名大写后的调用
+    \setCJKfamilyfont{ZHSONG}{Noto Serif CJK SC}
+    \setCJKfamilyfont{ZHHEI}{Noto Sans CJK SC}
+  \fi
+
+  % SimSun 没有独立的粗体/斜体字形时，自动使用“伪粗体/伪斜体”，避免频繁的字体替代警告
+  \xeCJKsetup{AutoFakeBold=2,AutoFakeSlant=0.2}
+
+  % fontset=none 时 ctex 不会自动定义这些命令，这里补齐。
+  \providecommand{\songti}{\CJKfamily{zhsong}}
+  \providecommand{\heiti}{\CJKfamily{zhhei}}
+  \providecommand{\fangsong}{\CJKfamily{zhfs}}
+  \providecommand{\kaishu}{\CJKfamily{zhkai}}
+  \providecommand{\lishu}{\CJKfamily{zhli}}
+  \providecommand{\youyuan}{\CJKfamily{zhyou}}
+\fi
+
+% 统一使用 ctex 提供的中文字体切换命令，避免 xeCJK CJKfamily 未定义带来的告警
+\newcommand{\song}{\songti}    % 宋体
+\newcommand{\fs}{\fangsong}    % 仿宋
+\newcommand{\kai}{\kaishu}     % 楷书
+\newcommand{\hei}{\heiti}      % 黑体
+\newcommand{\li}{\lishu}       % 隶书
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 重定义字号命令
+% \fontsize 第二个参数是行距
+%   \baselineskip 的值是 \baselinestretch 乘字号
+%   \baselinestretch 默认值为 1
+% 如需改变行距，可在使用字号之前设置 \baselinestretch 为需要的倍数，例如:
+%   \renewcommand{\baselinestretch}{1.25}
+% 记得以后再次使用时继续设置需要的 \baselinestretch
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\newcommand{\chuhao}{\fontsize{42pt}{\baselineskip}\selectfont}         % 初号
+%\newcommand{\xiaochu}{\fontsize{36pt}{\baselineskip}\selectfont}        % 小初
+%\newcommand{\yihao}{\fontsize{26pt}{\baselineskip}\selectfont}          % 一号
+%\newcommand{\xiaoyi}{\fontsize{24pt}{\baselineskip}\selectfont}         % 小一
+%\newcommand{\erhao}{\fontsize{22pt}{\baselineskip}\selectfont}          % 二号
+%\newcommand{\xiaoer}{\fontsize{18pt}{\baselineskip}\selectfont}         % 小二
+%\newcommand{\sanhao}{\fontsize{16pt}{\baselineskip}\selectfont}         % 三号
+%\newcommand{\xiaosan}{\fontsize{15pt}{\baselineskip}\selectfont}        % 小三
+%\newcommand{\sihao}{\fontsize{14pt}{\baselineskip}\selectfont}          % 四号
+%\newcommand{\banxiaosi}{\fontsize{13pt}{\baselineskip}\selectfont}      % 半小四
+%\newcommand{\xiaosi}{\fontsize{12pt}{\baselineskip}\selectfont}         % 小四
+%\newcommand{\dawuhao}{\fontsize{11.5pt}{\baselineskip}\selectfont}      % 大五号
+%\newcommand{\wuhao}{\fontsize{10.5pt}{\baselineskip}\selectfont}        % 五号
+%\newcommand{\xiaowu}{\fontsize{9pt}{\baselineskip}\selectfont}          % 小五
+%\newcommand{\liuhao}{\fontsize{7.5pt}{\baselineskip}\selectfont}        % 六号
+%\newcommand{\xiaoliu}{\fontsize{6.5pt}{\baselineskip}\selectfont}       % 小六
+%\newcommand{\qihao}{\fontsize{5.5pt}{\baselineskip}\selectfont}         % 七号
+%\newcommand{\bahao}{\fontsize{5pt}{\baselineskip}\selectfont}           % 八号
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% XXX 哈工程本科论文规定: 
+%   行距为固定值 22 磅
+%   真是变态的规定，出来的效果那么丑；不过不用设置 /baselinestretch 了
+%     :79,96s/\\baselineskip/22pt/g
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\chuhao}{\fontsize{42pt}{22pt}\selectfont}         % 初号
+\newcommand{\xiaochu}{\fontsize{36pt}{22pt}\selectfont}        % 小初
+\newcommand{\yihao}{\fontsize{26pt}{22pt}\selectfont}          % 一号
+\newcommand{\xiaoyi}{\fontsize{24pt}{22pt}\selectfont}         % 小一
+\newcommand{\erhao}{\fontsize{22pt}{22pt}\selectfont}          % 二号
+\newcommand{\xiaoer}{\fontsize{18pt}{22pt}\selectfont}         % 小二
+\newcommand{\sanhao}{\fontsize{16pt}{22pt}\selectfont}         % 三号
+\newcommand{\xiaosan}{\fontsize{15pt}{22pt}\selectfont}        % 小三
+\newcommand{\sihao}{\fontsize{14pt}{22pt}\selectfont}          % 四号
+\newcommand{\banxiaosi}{\fontsize{13pt}{22pt}\selectfont}      % 半小四
+\newcommand{\xiaosi}{\fontsize{12pt}{22pt}\selectfont}         % 小四（与 Word 固定 22pt 行距一致）
+\newcommand{\dawuhao}{\fontsize{11.5pt}{22pt}\selectfont}      % 大五号
+\newcommand{\wuhao}{\fontsize{10.5pt}{22pt}\selectfont}        % 五号
+\newcommand{\xiaowu}{\fontsize{9pt}{22pt}\selectfont}          % 小五
+\newcommand{\liuhao}{\fontsize{7.5pt}{22pt}\selectfont}        % 六号
+\newcommand{\xiaoliu}{\fontsize{6.5pt}{22pt}\selectfont}       % 小六
+\newcommand{\qihao}{\fontsize{5.5pt}{22pt}\selectfont}         % 七号
+\newcommand{\bahao}{\fontsize{5pt}{22pt}\selectfont}           % 八号
+% 页眉：五号宋体（10.5pt），行距 15pt（固定值）。
+\newcommand{\headfont}{\song\fontsize{10.5pt}{15pt}\selectfont}
+
+% 避免宏包 hyperref 和 arydshln 不兼容带来的目录链接失效的问题
+\def\temp{\relax}
+\let\temp\addcontentsline
+\gdef\addcontentsline{\phantomsection\temp}
+\newcommand*{\subfigencaptionlist}{}  % 子图形加入目录时用
+
+\makeatletter  % 又开始使用代表字母的 @ 了
+\gdef\hitempty{}
+
+\newcommand{\mr}[1]{\mathrm{#1}}      % 定义新命令 \mr 来代替 \mathrm
+\def\ReferenceEName{References}       % 定义参考文献的标题
+\def\ReferenceCName{参考文献}
+
+% 定义图表章节双标题命令
+\newcommand{\figenname}{Fig.}
+\newcommand{\listfigenname}{List of Figures}
+\newfloatlist[chapter]{figen}{fen}{\listfigenname}{\figenname}
+\newfixedcaption{\figencaption}{figen}
+\renewcommand{\thefigen}{\thechapter-\arabic{figure}}
+\renewcommand{\@cftmakefentitle}{\chapter*{\listfigenname\@mkboth{\bfseries\listfigenname}{\bfseries\listfigenname}}}
+
+% 中文的
+\newcommand{\FigureBiCaption}[2]
+{
+  \renewcommand{\figurename}{图}
+  \caption{\protect\setlength{\baselineskip}{22pt}#1}
+  % \protect\setlength{\baselinestretch}{1.3}\selectfont
+  \figencaption{\protect\setlength{\baselineskip}{22pt}#2}%
+  % 子图形加入目录
+  \def\hittemp{}
+   \@for \hittemp:=\subfigencaptionlist \do {%
+        \ifx \hitempty\hittemp\relax \else
+          \addcontentsline{fen}{subfigen}{\protect\numberline\hittemp}
+        \fi}
+   \gdef\subfigencaptionlist{}
+}
+
+\setcounter{fendepth}{2}  % 英文图形目录的深度: 1(只有一级目录) 2(有两级目录)
+\setcounter{lofdepth}{2}  % 中文图形目录的深度: 1(只有一级目录) 2(有两级目录)
+\renewcommand*{\l@subfigure}{\@dottedxxxline{\ext@subfigure}{2}{3.8em}{1.5em}}  % 中文图形目录 subfigure
+\gdef\l@subfigen{\@dottedtocline{2}{3.8em}{1.5em}}  % 英文图形目录 latex
+
+\newif\ifsubfigtoc
+\ifnum \tw@ > \@nameuse{c@fendepth} \subfigtocfalse \else \subfigtoctrue \fi
+\newbox\tempbox
+\renewcommand*{\subcapsize}{\song\wuhao}  % 设置子图标题为五号宋体
+\def\SubfigEnCaption{%
+  \@ifnextchar [%
+      {\SubfigEnCap}%
+      {\SubfigEnCap[0pt]}
+}
+\long\def\SubfigEnCap[#1]#2  % 产生 caption 有水平间距调整
+{
+  \ifsubfigtoc  % 加入目录这个动作，一定要在父图之后，所在先暂存在 subfigencaptionlist
+    \protected@xdef\subfigencaptionlist{\subfigencaptionlist,%
+        {{\thesubfigure}\protect\ignorespaces{#2}}}
+  \fi
+  \vspace{1pt}
+  \sbox{\tempbox}{\thesubfigure\hskip\subfiglabelskip #2}%
+  \ifthenelse{\lengthtest{\wd\tempbox > \linewidth}}%
+  {\\[-20pt]\hspace*{#1}\parbox[t]{\linewidth}{\flushleft\noindent\song\wuhao\selectfont\thesubfigure\hskip\subfiglabelskip \centering#2\hangafter=1\hangindent=15pt}}%
+  {\\\hspace*{#1}\centerline{\song\wuhao\selectfont\thesubfigure\hskip\subfiglabelskip #2}}
+}
+
+%\newcommand{\SubfigureCaption}[2]  % Two Parameters, the first one is the width of the subfigure,
+%{
+%\addtocounter{subfigure}{-1}       % the second one is the caption of the subfigure
+%\vspace{-2ex}
+%\subfigure[#2]{\rule{#1}{0pt}}
+%}
+
+\newcommand{\tblenname}{Table}  % define tbl instead of table
+\newcommand{\listtblenname}{List of Tables}
+\newfloatlist[chapter]{tblen}{ten}{\listtblenname}{\tblenname}
+\newfixedcaption{\tblencaption}{tblen}
+\renewcommand{\thetblen}{\thechapter-\arabic{table}}  % 将 tblen 换成 table，因为 table 和 tablen 编号一致，而 tablen 在 \longbitoccaption 定义中无效
+\renewcommand{\@cftmaketentitle}{\chapter*{\listtblenname\@mkboth{\bfseries\listtblenname}{\bfseries\listtblenname}}}
+
+\newcommand{\TableBiCaption}[2]
+{
+\renewcommand{\tablename}{表}
+\caption{\protect\setlength{\baselineskip}{22pt}#1}
+\tblencaption{\protect\setlength{\baselineskip}{22pt}#2}
+}
+
+%% 长表格的caption在中英文表格目录中正常显示
+\setlength{\LTcapwidth}{\textwidth} %长表格宽度
+\def\@cont@LT@LTBiToeCaption#1[#2]#3{%
+  \LT@makecaption#1\fnum@table{#3}%
+  \def\@tempa{#2}%
+  \ifx\@tempa\@empty\else
+    {\let\\\space
+      %\phantomsection
+      \addcontentsline{ten}{tblen}{\protect\numberline{\thetable}{#2}}}%%\addcontentsline{lot}{table}{\protect\numberline{}{#2}}}%
+  \fi}
+\def\LT@c@ption#1[#2]#3{%
+  \LT@makecaption#1\fnum@table{#3}%
+  \def\@tempa{#2}%
+  \ifx\@tempa\@empty\else
+     {\let\\\space
+     %\phantomsection
+     \addcontentsline{lot}{table}{\protect\numberline{\thetable}{#2}}}%
+  \fi}
+\let\@cont@oldLT@c@ption\LT@c@ption
+\newcommand*{\LTBiTocCaption}[5]{
+  \@if@contemptyarg{#1}{\caption{\centering #2}}{\caption[#1]{\centering #2}}%
+  \global\let\@cont@oldtablename\tablename
+  \gdef\tablename{Table} %#3
+  \global\let\LT@c@ption\@cont@LT@LTBiToeCaption
+  \\
+  \@if@contemptyarg{#4}{\caption{\centering #5}}{\caption[#4]{\centering #5}}%
+  \global\let\tablename\@cont@oldtablename
+  \global\let\LT@c@ption\@cont@oldLT@c@ption}
+
+\renewcommand{\cfttblendotsep}{1}  % 自定义图表目录中的点间距大小
+\renewcommand{\cftfigendotsep}{1}
+
+%\renewcommand{\tablename}{表}  % jdg 提供的一种方法，英文长表会添加到中文目录中去，上面定义
+%\newcommand{\LTBiCaption}[2]   % \bicaptiontwotoc 主要就是解决这个问题。
+%{%
+%\caption{#1} \gdef\tablename{Table}
+%\\ %[-3.5ex]
+%\caption{#2}
+%\gdef\tablename{表}\\ %[-1.5ex]
+%}
+
+
+%%---公式中符号描述----start----
+%\begin{formulasymb}{式中}{-3pt}%-3pt,-20pt调与上方的间距。
+%  \fdesfirst{第一标签}{控制控制控制控制控制}
+%  \fdes{其他标签}{控制控制控制控制控制}
+%\end{formulasymb}
+
+\newenvironment{formulades}[1]%
+{\noindent\begin{list}{}{%
+\setlength\topsep{0pt}
+\settowidth{\labelwidth}{#1}
+\setlength{\labelsep}{1mm}
+\setlength{\leftmargin}{\labelwidth+\labelsep}
+}}{\end{list}}
+
+\newenvironment{formulasymb}[2]%-\!-\!-\!-
+{\vspace*{#2}\newcommand{\fdesfirst}[2]%
+{\begin{formulades}{#1\hspace*{26pt}##1~\cdash}\item[#1\hspace*{26pt}##1~\cdash]{##2}\end{formulades}\vspace*{-21pt}}%自己调距
+\newcommand{\fdes}[2]{\begin{formulades}{#1\hspace{26pt}##1~\cdash}\item[##1~\cdash]{##2}\end{formulades}\vspace*{-21pt}}}%自己调距
+{\vspace{21pt}\relax}%21pt调距
+%%----公式中符号描述----end-----
+
+%%----左对齐的公式----start-----
+%\begin{flualign} a=c \end{flualign}
+\newenvironment{flualign}{%
+    \@fleqntrue
+    \@mathmargin = -1sp
+    \@mathmargin\leftmargini minus\leftmargini
+    \let\mathindent=\@mathmargin
+  \start@align\@ne\st@rredfalse\m@ne
+}{%
+  \math@cr \black@\totwidth@
+  \egroup
+  \ifingather@
+    \restorealignstate@
+    \egroup
+    \nonumber
+    \ifnum0=`{\fi\iffalse}\fi
+  \else
+    $$%
+  \fi
+  \ignorespacesafterend
+  \@fleqnfalse
+}
+%%----左对齐的公式----end----
+
+% 重新定义 BiChapter/BiSection 等命令：
+% 中文标题正常进入中文目录 toc，英文标题只写入英文目录 toe
+\def\BiChapter{\relax\@ifnextchar [{\@BiChapter}{\@@BiChapter}}
+\def\@BiChapter[#1]#2#3{\chapter[#1]{#2}
+    \addcontentsline{toe}{chapter}{\bfseries \xiaosi Chapter \thechapter\hspace{0.5em} #3}}
+\def\@@BiChapter#1#2{\chapter{#1}
+    \addcontentsline{toe}{chapter}{\bfseries \xiaosi Chapter \thechapter\hspace{0.5em}{\boldmath #2}}}
+
+\newcommand{\BiSection}[2]
+{   \section{#1}
+    \addcontentsline{toe}{section}{\protect\numberline{\csname thesection\endcsname}#2}
+}
+
+\newcommand{\BiSubsection}[2]
+{    \subsection{#1}
+    \addcontentsline{toe}{subsection}{\protect\numberline{\csname thesubsection\endcsname}#2}
+}
+
+\newcommand{\BiSubsubsection}[2]
+{    \subsubsection{#1}
+    \addcontentsline{toe}{subsubsection}{\protect\numberline{\csname thesubsubsection\endcsname}#2}
+}
+
+\newcommand{\BiAppendixChapter}[2]  % 该附录命令适用于发表文章，简历等
+{\phantomsection
+\markboth{#1}{#1}%\markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}
+\addcontentsline{toc}{chapter}{\hei #1}
+\addcontentsline{toe}{chapter}{\bfseries \xiaosi #2}  \chapter*{#1}
+}
+\newcommand{\BiAppendixChapterTMP}[2]  % 临时命令，解决摘要不加入目录的问题
+{\phantomsection
+\markboth{#1}{#1}
+\addcontentsline{toe}{chapter}{\hei #1}
+\addcontentsline{toe}{chapter}{\bfseries \xiaosi #2}
+\begingroup
+\let\cleardoublepage\clearpage
+\chapter*{#1}
+\endgroup
+}
+\newcommand{\BiAppChapter}[2]  % 该附录命令适用于有章节的完整附录
+{\phantomsection  \chapter{#1}  % \markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}} %为了winedt中project tree中toc正确显示，不要挪到下一行；
+%\addcontentsline{toc}{chapter}{\hei #1}
+ \addcontentsline{toe}{chapter}{\bfseries \xiaosi Appendix \thechapter~~#2}
+}
+
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}  % 使图编号为 7.1 的格式 %\protect{~}
+% 统一图/表标题编号格式：去掉编号两侧括号（如“图（2.1）”->“图 2.1”）
+\renewcommand\fnum@figure{\figurename~\thefigure}
+
+\renewcommand{\thesubfigure}{(\alph{subfigure})}  % 使子图编号为 (a) 的格式
+\renewcommand{\p@subfigure}{\thefigure ~~}  % 使子图引用为 7.1 (a) 的格式，母图编号和子图编号之间用~~加一个空格 
+%\renewcommand{\thesubfigure}{\alph{subfigure}}
+%\renewcommand{\p@subfigure}{\thefigure}  % 使子图引用为 7.1a 的格式
+%\renewcommand{\@thesubfigure}{\thesubfigure)\hskip\subfiglabelskip}  % 使子图编号为 a)的格式
+
+% Continued float support:
+% Some chapters may split a multi-panel figure into two floats while keeping the same figure number.
+% If the template/packages do not provide \ContinuedFloat, define a safe fallback.
+\providecommand{\ContinuedFloat}{\addtocounter{figure}{-1}}
+
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}%%使表编号为 7.1 的格式
+\renewcommand\fnum@table{\tablename~\thetable}
+\renewcommand{\theequation}{\arabic{chapter}-\arabic{equation}}%%使公式编号为 7-1 的格式
+
+% 设置算法标题形式，由"Algorithm 2.1：算法标题"改为"算法 2-1 算法标题"，并且定义算法的双标题命令
+\newcommand{\algoenname}{Algo.}  % 算法英文标题
+\newcommand{\listalgoenname}{List of Algorithms}
+\newfloatlist[chapter]{algoen}{aen}{\listalgoenname}{\algoenname}
+\newfixedcaption{\algoencaption}{algoen}
+\renewcommand{\thealgoen}{\thechapter-\arabic{algocf}}
+\renewcommand{\@cftmakeaentitle}{\chapter*{\listalgoenname\@mkboth{\bfseries\listalgoenname}{\bfseries\listalgoenname}}}
+
+\renewcommand{\algorithmcfname}{算法}  % 中文
+\setlength\AlCapSkip{1.2ex}
+\SetAlgoSkip{1pt}
+\renewcommand{\algocf@captiontext}[2]{\wuhao#1\algocf@typo ~ \AlCapFnt{}#2} % text of caption
+\expandafter\ifx\csname algocf@within\endcsname\relax% if \algocf@within doesn't exist
+\renewcommand\thealgocf{\@arabic\c@algocf} % and the way it is printed
+\else%                                    else
+\renewcommand\thealgocf{\csname the\algocf@within\endcsname-\@arabic\c@algocf}
+\fi
+\renewcommand{\algocf@makecaption}[2]{%中英文双标题一定多于一行，因此去掉单行时的判断，并将 \parbox 中标题设置为居中
+  \addtolength{\hsize}{\algomargin}%
+  \sbox\@tempboxa{\algocf@captiontext{#1}{#2}}%
+    \hskip .5\algomargin%
+    \parbox[t]{\hsize}{\centering\algocf@captiontext{#1}{#2}}% 
+  \addtolength{\hsize}{-\algomargin}%
+}
+\newcommand{\AlgoBiCaption}[2]{  % 直接取出自定义的中英文标题条目加入到真正的\caption 中  
+   \caption[#1]{\protect\setlength{\baselineskip}{1.5em}#1 \protect \\ Algo. \thealgocf~~ #2}
+   \addcontentsline{aen}{algoen}{\protect\numberline{\thealgoen}{#2}}
+}
+%\renewcommand{\cftalgoendotsep}{1}  % 算法的英文目录里的点的间距
+
+\makeatother
+%定义学科
+\def \xuekeEngineering {Engineering}
+\def \xuekeScience {Science}
+\def \xuekeManagement {Management}
+\def \xuekeArts {Arts}
+
+\ifx \xueke \xuekeEngineering
+\newcommand{\cxueke}{工学}
+\newcommand{\exueke}{Engineering}
+\fi
+
+\ifx \xueke \xuekeScience
+\newcommand{\cxueke}{理学}
+\newcommand{\exueke}{Science}
+\fi
+
+\ifx \xueke \xuekeManagement
+\newcommand{\cxueke}{管理学}
+\newcommand{\exueke}{Management}
+\fi
+
+\ifx \xueke \xuekeArts
+\newcommand{\cxueke}{文学}
+\newcommand{\exueke}{Arts}
+\fi
+
+\newcommand{\cdash}{\mbox{—\!\!\!\!—\!\!\!\!—}}  % 输入中文破折号的命令
+\newcommand{\dif}{\mathrm{d}}  % 在数学模式中输入微分dx
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 标准表格环境 \begin{HRBEUtabular}{列格式} ... \end{HRBEUtabular}
+%
+% 自动应用五号宋体、18pt 行距、arraystretch=0.95、tabcolsep=2pt，
+% 并将内容撑满版心宽（tabular*{\textwidth} + \extracolsep{\fill}）。
+%
+% 用法示例：
+%   \begin{table}[H]
+%     \centering
+%     \caption{表题写在这里}
+%     \label{tab:xxx}
+%     \begin{HRBEUtabular}{
+%       >{\centering\arraybackslash}m{0.20\textwidth}
+%       >{\centering\arraybackslash}m{0.40\textwidth}
+%       >{\centering\arraybackslash}m{0.30\textwidth}}
+%       \toprule
+%       列一 & 列二 & 列三 \\
+%       \midrule
+%       数据 & 数据 & 数据 \\
+%       \bottomrule
+%     \end{HRBEUtabular}
+%   \end{table}
+%
+% 注意：各列 m{0.XX\textwidth} 之和约等于 0.9~1.0 即可，
+%       剩余空间由 \extracolsep{\fill} 均匀分配。
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newenvironment{HRBEUtabular}[1]{%
+  \song\fontsize{10.5pt}{18pt}\selectfont
+  \renewcommand{\arraystretch}{0.95}%
+  \setlength{\tabcolsep}{2pt}%
+  \csname tabular*\endcsname{\textwidth}{@{\extracolsep{\fill}}#1}%
+}{%
+  \csname endtabular*\endcsname%
+}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "../main"
+%%% End: 

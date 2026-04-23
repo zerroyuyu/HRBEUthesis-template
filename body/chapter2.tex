@@ -1,0 +1,53 @@
+% -*-coding: utf-8 -*-
+\defaultfont
+
+\BiChapter{相关理论基础}{Theoretical Background}
+\label{chap:theory}
+
+\BiSection{章节引言}{Introduction}
+
+这里写本章引言。
+
+\BiSection{理论基础一}{First Theoretical Topic}
+
+这里写第一项理论内容。
+
+\BiSubsection{子主题}{Subtopic}
+
+这里写子主题内容。
+
+\BiSection{理论基础二}{Second Theoretical Topic}
+
+这里写第二项理论内容。
+
+%------------------------------------------------------------------------------
+\BiSection{子图示例}{Subfigure Example}
+\label{sec:subfig}
+
+模板使用 \texttt{subfigure} 宏包实现双图并排，
+如图~\ref{fig:subfig_demo} 所示。
+
+\begin{figure}[H]
+  \centering
+  \subfigure[左图说明]{
+    \label{fig:subfig_left}
+    \includegraphics[width=0.45\textwidth]{figures/p2449112270}
+  }
+  \hspace{0.04\textwidth}
+  \subfigure[右图说明]{
+    \label{fig:subfig_right}
+    \includegraphics[width=0.45\textwidth]{figures/p2449112270}
+  }
+  \vspace{-8pt}
+  \caption{双图并排示例}
+  \label{fig:subfig_demo}
+\end{figure}
+
+引用子图时用 \texttt{\textbackslash{}ref\{fig:subfig\_left\}} 得到
+图~\ref{fig:subfig_left}，引用整体用
+图~\ref{fig:subfig_demo}。
+
+%------------------------------------------------------------------------------
+\BiSection{本章小结}{Summary of this Chapter}
+
+本章对相关理论基础进行了介绍，并给出了子图并排的排版示例。

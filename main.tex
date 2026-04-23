@@ -1,0 +1,126 @@
+% -*-coding: utf-8 -*-
+% File: main.tex
+%
+% 哈尔滨工程大学学位论文 LaTeX 模板（XeLaTeX 编译）
+% 基于 HRBEUthesis 整理为干净模板
+
+%% ===== 编译引擎（推荐 xelatex） =====
+\def\usewhat{xelatex}
+\def\atempxetex{xelatex}
+
+%% ===== 学位类型（三选一，取消注释对应行） =====
+% \def\xuewei{Doctor}     % 博士
+\def\xuewei{Master}       % 硕士
+% \def\xuewei{Bachelor}   % 学士
+
+%% ===== 学生学号 =====
+\def\xuehao{S000000000}
+
+%% ===== 学科类型（四选一） =====
+\def\xueke{Engineering}  % 工学
+% \def\xueke{Science}    % 理学
+% \def\xueke{Management} % 管理学
+% \def\xueke{Arts}       % 艺术学
+
+% 加载学位类型定义（决定单/双面打印等）
+\input{setup/type.tex}
+
+%% ===== 草稿模式开关（true: 图片占位符，编译更快） =====
+\newif\ifHRBEUDraft
+\HRBEUDraftfalse
+
+%% ===== 文档类 =====
+\documentclass[12pt,a4paper,openright,\oneortwoside]{book}
+
+% 宏包
+\input{setup/package.tex}
+
+% 字体、字号、定理环境、标题命令等定义
+\input{setup/Definition}
+\input{setup/format}
+
+% 图片搜索路径
+\graphicspath{{figures/}}
+
+% 偶数页页眉文字：根据学位类型自动生成，例如"哈尔滨工程大学硕士学位论文"
+\newcommand{\HRBEUEvenHead}{哈尔滨工程大学\cxuewei 学位论文}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 前置部分
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\frontmatter
+\sloppy
+
+% 前置部分页眉：奇偶页
+\makeatletter
+\ifoneortwoside
+  \fancyhead[CO]{\headtextshift{\@ctitle}}
+  \fancyhead[CE]{\headtextshift{\HRBEUEvenHead}}
+\else
+  \fancyhead[C]{\headtextshift{\HRBEUEvenHead}}
+\fi
+\makeatother
+
+% 封面、中英文摘要、符号表
+\input{preface/cover}
+
+% 目录
+\cleardoublepage
+\pdfbookmark[0]{Contents}{mulu}
+\begingroup
+\renewcommand{\baselinestretch}{1.0}
+\setlength{\baselineskip}{22pt}\selectfont
+\titlespacing*{\chapter}{0pt}{-8.6pt}{22pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+% 正文页眉：奇数页章标题，偶数页学校统一文字
+\ifoneortwoside
+  \fancyhead[CO]{\headtextshift{\leftmark}}
+  \fancyhead[CE]{\headtextshift{\HRBEUEvenHead}}
+\else
+  \fancyhead[C]{\headtextshift{\HRBEUEvenHead}}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 正文部分
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mainmatter
+\defaultfont
+
+\include{body/chapter1}
+\include{body/chapter2}
+\include{body/chapter3}
+\include{body/chapter4}
+\include{body/chapter5}
+
+% 结论页眉恢复为论文题目
+\makeatletter
+\ifoneortwoside
+  \fancyhead[CO]{\headtextshift{\@ctitle}}
+  \fancyhead[CE]{\headtextshift{\HRBEUEvenHead}}
+\else
+  \fancyhead[C]{\headtextshift{\HRBEUEvenHead}}
+\fi
+\makeatother
+\include{body/conclusion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 参考文献
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\defaultfont
+\bibliographystyle{gbt7714-numerical}
+\addcontentsline{toc}{chapter}{\texorpdfstring{\hei \ReferenceCName}{\ReferenceCName}}
+\bibliography{reference/reference}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 附录
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{appendix/publications}
+\include{appendix/acknowledgements}
+
+\clearpage
+\end{document}
