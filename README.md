@@ -1,6 +1,6 @@
-# HRBEU 学位论文模板
+# HRBEU 本硕学位论文模板
 
-基于 HRBEUthesis 整理出的干净 LaTeX 模板，适用于哈尔滨工程大学本/硕/博学位论文。
+2026 最新版本哈尔滨工程大学硕士毕业论文 LaTeX 模板（自制），高手可用。
 
 ## 目录结构
 
@@ -36,9 +36,8 @@ HRBEUthesis-template/
 
 ## 使用方法
 
-1. 打开 `main.tex`，选择学位类型（博士/硕士/学士），三者取其一：
+1. 打开 `main.tex`，选择学位类型（硕士/学士），二者取其一：
    ```latex
-   % \def\xuewei{Doctor}
    \def\xuewei{Master}
    % \def\xuewei{Bachelor}
    ```
